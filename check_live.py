@@ -169,3 +169,17 @@ for frames in published['gallery'].values():
         assert info['sample_index'] == frame['sample']
         assert get(path+'.jpg')[0].startswith(b'\xff\xd8')
 print('Published evaluation data and six JPEG images are reachable')
+
+import hashlib
+prefix='evaluation/four-stages/'
+assert b'report.js' in get(prefix+'index.html')[0]
+study=json.loads(get(prefix+'report.json')[0])
+assert study['search']['matched'] and study['box']['passed']
+raw=get('data/clamshell.json')[0]
+assert json.loads(raw)['report']['execution_passed']
+for frame in study['frames']:
+    path=prefix+frame['file']
+    metadata=json.loads(get(path+'.json')[0])
+    assert hashlib.sha256(raw).hexdigest()==metadata['recording_sha256']
+    assert hashlib.sha256(get(path+'.jpg')[0]).hexdigest()==metadata['sha256']
+print('Published four-stage study and equal-depth box replay verified')

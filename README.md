@@ -2,6 +2,15 @@
 
 **Viewer: https://overjs94.github.io/Contact_contraction/**
 
+## Four-stage study
+
+[Open the solver and contact-type study](https://overjs94.github.io/Contact_contraction/evaluation/four-stages/)
+or [replay the equal-depth box](https://overjs94.github.io/Contact_contraction/?model=clamshell).
+Two grippers and a spherical tip lift a free hinged box. Its upper and lower
+trays are each 100 mm deep. The study separates frozen-pose wrench margins,
+sequence costs and physical outcomes. The new runs use supplied contacts and
+three Panda arms. Hardware transfer and online MPC remain unverified.
+
 ## Evaluation and path-traced frames
 
 [Open the evaluation page](https://overjs94.github.io/Contact_contraction/evaluation/)

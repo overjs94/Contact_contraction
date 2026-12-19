@@ -256,3 +256,28 @@ for group in evidence['timings']:
         if profile['wall_speedup'] is not None:
             assert profile['matched'] and profile['passed'] == group['rounds']
 print('Verified six Cycles frames, solver comparisons and panel replay evidence')
+
+four = evaluation/'four-stages'
+assert './four-stages/' in (evaluation/'index.html').read_text()
+study = json.loads((four/'report.json').read_text())
+recording = root/'data/clamshell.json'
+native = json.loads(recording.read_text())
+report = native['report']
+assert native['full_task_recording'] and native['multi_arm'] and report['execution_passed']
+assert report['task_metrics']['floating_box'] and report['task_metrics']['passive_hinge']
+assert not report['object_pose_prescribed'] and report['object_equality_constraints_used']==0
+assert report['selection']['candidate_count']==24 and report['selection']['selected_types']==list('GPG')
+assert len(native['native_contact_samples']['frames'])==len(native['times'])==601
+assert len(study['frames'])==2 and study['box']['passed']==report['execution_passed']
+for frame in study['frames']:
+    sidecar=json.loads((four/(frame['file']+'.json')).read_text())
+    assert sidecar['recording_sha256']==hashlib.sha256(recording.read_bytes()).hexdigest()
+    assert sidecar['sha256']==hashlib.sha256((four/(frame['file']+'.jpg')).read_bytes()).hexdigest()
+    assert native['times'][sidecar['sample_index']]==frame['time']==sidecar['time_s']
+assert study['search']['matched'] and len(study['runs'])==5
+assert all(r['count']==r['rejected']+r['pruned']+r['complete'] for r in study['runs'])
+for group in study['solvers'].values():
+    for result in group['profiles'].values():
+        if not result['matched']:
+            assert result['wall_speedup'] is None
+print('Validated equal-depth box replay, motor-input ablation and solver comparisons')
