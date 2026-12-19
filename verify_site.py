@@ -227,3 +227,32 @@ for task in ['panel','box','assembly']:
     assert r['object_equality_constraints_used']==0 and not r['full_paper_pipeline_executed']
 assert (root/'data/controller-allocation-response.svg').is_file()
 print('Validated nine controller replays, matched physical loads, retained negative controls and accepted complete-task allocations')
+
+# Link the offline Cycles stills to the exact deployed recording and time.
+evaluation = root/'evaluation'
+assert './evaluation/' in (root/'index.html').read_text()
+evidence = json.loads((evaluation/'evidence.json').read_text())
+assert len(evidence['timings']) == 6 and len(evidence['panel']) == 4
+for task in ('panel','box','assembly'):
+    name = f'research_full_{task}'
+    recording = root/'data'/(name+'.json')
+    run = json.loads(recording.read_text())
+    frames = evidence['gallery'][task]
+    assert len(frames) == 2 and frames[0]['sample'] < frames[1]['sample']
+    for frame in frames:
+        stem = evaluation/'stills'/frame['file']
+        sidecar = json.loads(stem.with_suffix('.json').read_text())
+        index = frame['sample']
+        assert 0 <= index < len(run['times'])
+        assert sidecar['recording_id'] == run['id'] == name
+        assert sidecar['plan_id'] == run['provenance']['plan_id']
+        assert sidecar['sample_index'] == index
+        assert sidecar['time_s'] == frame['time'] == run['times'][index]
+        assert sidecar['recording_sha256'] == hashlib.sha256(recording.read_bytes()).hexdigest()
+        assert sidecar['sha256'] == hashlib.sha256(stem.with_suffix('.jpg').read_bytes()).hexdigest()
+        assert 0 <= sidecar['max_link_origin_error_m'] <= 1e-5
+for group in evidence['timings']:
+    for profile in group['profiles'].values():
+        if profile['wall_speedup'] is not None:
+            assert profile['matched'] and profile['passed'] == group['rounds']
+print('Verified six Cycles frames, solver comparisons and panel replay evidence')

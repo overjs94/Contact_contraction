@@ -2,6 +2,24 @@
 
 **Viewer: https://overjs94.github.io/Contact_contraction/**
 
+## Evaluation and path-traced frames
+
+[Open the evaluation page](https://overjs94.github.io/Contact_contraction/evaluation/)
+for two measured frames each from [panel transfer](https://overjs94.github.io/Contact_contraction/evaluation/?task=panel),
+[free box opening](https://overjs94.github.io/Contact_contraction/evaluation/?task=box)
+and [table leg insertion](https://overjs94.github.io/Contact_contraction/evaluation/?task=assembly).
+The Blender Cycles stills use recorded states and URDF visuals. Selecting an
+image opens the full-resolution JPEG. Frame metadata links it to the original
+MuJoCo recording. The interactive replay uses WebGL.
+
+The [evidence file](site/evaluation/evidence.json) includes paired solver timings,
+the unsuccessful three-point source conditions, a pad-contact removal test and
+panel replays with one optimized interval replaced per trial. FDDP initializes
+path timing. The full trajectory solve still uses IPOPT in this study.
+See the [research branch](https://github.com/overjs94/scale-aware-contact-transfer/tree/feat/conic-contact-validation)
+and [reproduction guide](https://github.com/overjs94/scale-aware-contact-transfer/blob/feat/conic-contact-validation/docs/evaluation-suite.md).
+The exact code revision is recorded in [the publication manifest](site/recording-provenance.json).
+
 The current framework study is separate from historical demonstrations. The
 English library groups primary multi-arm tasks, individual embodiment checks,
 and controlled diagnostics. This free static site replays saved native states;

@@ -1,6 +1,6 @@
 {
   "content": "static viewer and recorded simulation examples only",
-  "source_commit": "9f42d939c031835cecb5735c0a935d27bb62f29f",
+  "source_commit": "eff35ab37542960d2c0e212f3b662920917e7b7c",
   "python_backend_included": false,
   "live_optimization_available": false,
   "files": {
@@ -164,7 +164,23 @@
     "data/unitree_g1.json": "824e2807d11f4e450ff467bac5a4b4c267685b5c86b2c08a2c41fb904f4ead17",
     "data/ur5e.json": "60b2e705d1da40b2363eb67abf6557861c8b02bddf6de05376d8875a20fa4a6d",
     "data/xarm7.json": "4a6cad62cadbbfcff218ccfd7ff3206e1cfebb0754704e4637a9cf01205fd12e",
-    "index.html": "d33373a6a5e87129c7900e72341d2eb7381ca7abc33046636638d7de3f9a5dc6",
+    "evaluation/evidence.json": "609f019c262034b38dab327cf130a28ca155cb99c93c893d8b4330ab8b71c03c",
+    "evaluation/index.html": "e31c51206909062ea3bcffaa7b2e01b7fc1c818f058ad5cf3a38d8f0252757cc",
+    "evaluation/stills/research_full_assembly-434.jpg": "da8e3e7347ec3dba705e70c11084afa866a2221aacaa885e9cb3608218abf411",
+    "evaluation/stills/research_full_assembly-434.json": "bdd49cd1aaf19639df700782eda4c8d26196967632f9662d6cbdedbb17ac7fad",
+    "evaluation/stills/research_full_assembly-523.jpg": "fc1b4f323be7435b228ee650ed6e39af4dcd3ddcb0eab4683b218a171ac9acae",
+    "evaluation/stills/research_full_assembly-523.json": "fcbd4abfe13ae35322e44fc174271bda5b67ceea918fbff47b74ced9440fc7f1",
+    "evaluation/stills/research_full_box-312.jpg": "4d97b1b051b3a3dcd92f0b88676a6c4606282df180505634f0080a1a0bcb55f5",
+    "evaluation/stills/research_full_box-312.json": "fc46143a68493ed6e3516dcc574c762ff2a6128299c02d8ed16a11c2f784167f",
+    "evaluation/stills/research_full_box-420.jpg": "ae97beefb3953ce7b3915e3b945a833e34f3a8ba4034af2838f307a406d0291d",
+    "evaluation/stills/research_full_box-420.json": "e9a996719070d17eacad13430b76355f004ea6ffde9f9d9bfa1759e1e0801a7a",
+    "evaluation/stills/research_full_panel-167.jpg": "073a31b860c20b8e064939b66b0744976f369dccc8bf5376dc655b0bce8c8a8a",
+    "evaluation/stills/research_full_panel-167.json": "7ded325f9686abe2ff07146d21dc39b0bda31df0cdbdea895fb881770c275c3b",
+    "evaluation/stills/research_full_panel-255.jpg": "b80cf3750cae7ac9e569f699f3f0dfe3ebb97ffc4f2b6c1c6067bbe2c5d6a650",
+    "evaluation/stills/research_full_panel-255.json": "1e784d4c2b26c7c585d3cfadf9671262e9def097dd0a6b5d899b63db3630f474",
+    "evaluation/study.css": "9a6b519a3815374431f4e94cae3bd9f4519483f8aee73259d7dd59a91ca9f184",
+    "evaluation/study.js": "86d45af204329ace31641551559b10363f313cf501303f81d02ab135647ebb35",
+    "index.html": "214be0b0626b644f04428dae6a23b60a37a9acd96fcf8bdeff366dd4753c2280",
     "models/articulated_drawer/LICENSE.authored": "19988bdb56d65874276c47b24d5ac4d1498630955d39a4d53c02a692c8ceeb22",
     "models/articulated_drawer/model.json": "5eda747f761ae912f4d8bde74e8b7a9948c0550013a376214aa432f671990613",
     "models/articulated_drawer/robot.urdf": "0306a876d76e0f9fe94161f45286a491da753a2afdaf3c250a5cd5d7cc277531",
@@ -2012,6 +2028,6 @@
     "reports/source-robustness-comparison.svg": "e61c7621768de1fef854ebf54040424accf69bee1cb489bc460c75670046c118",
     "reports/type-counterfactual-comparison.svg": "8ee52e7aebed679a116855d45dbfd719e82b297cdd2eefc61fd4a99c14c9bdf4",
     "robustness-comparison.html": "bc3baf3644fbbd7088c67e05ed0fa70f2a2276d97980cd87d75ac37cd2c13711",
-    "style.css": "4467ba12b6ee8913082649ef9097d736a393ccaf9a5ac58b956ad0c8193f2c8c"
+    "style.css": "b5e7cf92de1881b09c87a50c2596459b58cd161a0a692f8f1fca87e6551bfc65"
   }
 }

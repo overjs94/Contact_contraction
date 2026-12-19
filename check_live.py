@@ -158,3 +158,14 @@ box=json.loads(get('data/research_probe_box_on_opposite.json')[0])
 assert not box['report']['execution_passed'] and box['report']['robustness_probe']['inside_on_certificate']['inside']
 pair=json.loads(get('data/research-source-margin-comparison.json')[0]);assert len(pair['trials'])==6
 print('Verified live current framework cohort, all 12 full-load runs, and retained failed inside-margin tracking')
+
+assert b'./evaluation/' in get('index.html')[0]
+assert b'study.js' in get('evaluation/index.html')[0]
+published = json.loads(get('evaluation/evidence.json')[0])
+for frames in published['gallery'].values():
+    for frame in frames:
+        path = 'evaluation/stills/'+frame['file']
+        info = json.loads(get(path+'.json')[0])
+        assert info['sample_index'] == frame['sample']
+        assert get(path+'.jpg')[0].startswith(b'\xff\xd8')
+print('Published evaluation data and six JPEG images are reachable')
