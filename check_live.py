@@ -203,3 +203,15 @@ for case in trials.values():
 for name, component in json.loads(get(prefix+'mesh/manifest.json')[0]).items():
     assert hashlib.sha256(get(prefix+'mesh/'+name+'.bin')[0]).hexdigest() == component['sha256']
 print('Published sequence player, representative traces, images and four visual buffers verified')
+
+assert b'gallery.js' in get('evaluation/gallery/index.html')[0]
+assert b'cycles/index.json' in get('evaluation/gallery/gallery.js')[0]
+gallery = json.loads(get('cycles/index.json')[0])
+assert len(gallery) == len(index['models']) + sum(len(case['runs']) for case in trials.values())
+shot = next(r for r in gallery if r['id'] == 'mix-ci-ddp-material')
+assert hashlib.sha256(get('cycles/'+shot['file'])[0]).hexdigest() == shot['sha256']
+studio = json.loads(get('cycles/studio/studio.json')[0])
+assert hashlib.sha256(get('cycles/studio/studio.hdr')[0]).hexdigest() == studio['environment']['sha256']
+movie = json.loads(get('cycles/mix-demo/mix-trace.json')[0])['movie']
+assert hashlib.sha256(get('cycles/mix-demo/'+movie['file'])[0]).hexdigest() == movie['sha256']
+print('Live Cycles frames, HDR and headless movie checked', len(gallery))

@@ -320,3 +320,29 @@ for name, component in json.loads((sequences/'mesh/manifest.json').read_text()).
     assert hashlib.sha256((sequences/'mesh'/(name+'.bin')).read_bytes()).hexdigest() == component['sha256']
     assert all((root/'models'/p).is_file() for p in component['licenses'])
 print('Validated 18 solver and controller trials, five Cycles stills and local URDF visuals')
+
+cycles = root / 'cycles'
+gallery = json.loads((cycles / 'index.json').read_text())
+assert './evaluation/gallery/' in (root / 'index.html').read_text()
+assert 'gallery.js' in (evaluation / 'gallery/index.html').read_text()
+sources = {m['id']: root / 'data' / (m['id']+'.json')
+           for m in json.loads((root / 'data/index.json').read_text())['models']}
+sources.update({r['id']: sequences / 'data' / (r['id']+'.json')
+                for study in trials.values() for r in study['runs']})
+assert sorted(r['id'] for r in gallery) == sorted(sources)
+for row in gallery:
+    info = json.loads((cycles / (row['id']+'.json')).read_text())
+    source = sources[row['id']]
+    assert info['recording_id'] == row['id'] and info['engine'] == 'Blender Cycles'
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == info['recording_sha256']
+    assert info['frames'][0]['time_s'] == row['time_s'] == json.loads(source.read_bytes())['times'][row['index']]
+    assert sum(x[3]**2 for x in info['camera_world'][:3]) > 1e-4
+    assert hashlib.sha256((cycles / row['file']).read_bytes()).hexdigest() == row['sha256'] == info['frames'][0]['sha256']
+studio = json.loads((cycles / 'studio/studio.json').read_text())
+for texture in [studio['environment'], *studio['maps'].values()]:
+    assert hashlib.sha256((cycles / 'studio' / texture['file']).read_bytes()).hexdigest() == texture['sha256']
+demo = json.loads((cycles / 'mix-demo/mix-trace.json').read_text())
+assert demo['indices'] == demo['movie']['sample_indices'] and len(demo['frames']) == 17
+for asset in [demo['movie'], *demo['frames']]:
+    assert hashlib.sha256((cycles / 'mix-demo' / asset['file']).read_bytes()).hexdigest() == asset['sha256']
+print('Validated Cycles gallery, studio and movie', len(gallery))

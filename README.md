@@ -2,6 +2,12 @@
 
 **Viewer: https://overjs94.github.io/Contact_contraction/**
 
+## Blender Cycles gallery
+
+[Browse all 148 recordings](https://overjs94.github.io/Contact_contraction/evaluation/gallery/) or [download the low-rate RBY1 and RB5-850E movie](https://overjs94.github.io/Contact_contraction/cycles/mix-demo/replay.mp4). Every recorded trial has a path-traced still with its own source digest, camera and sample time. Interactive playback uses WebGL with lighting and maps baked from the same studio. The 2 fps video is an offline render of 17 measured poses.
+
+The [headless rendering guide](https://github.com/overjs94/scale-aware-contact-transfer/blob/feat/conic-contact-validation/docs/local-cycles.md) covers simulation traces and synchronized experiment logs. GitHub Pages serves static files only.
+
 ## Full sequences with two interval solvers
 
 [Compare solver and controller replays](https://overjs94.github.io/Contact_contraction/evaluation/sequences/)
