@@ -1,6 +1,6 @@
 {
   "content": "static viewer and recorded simulation examples only",
-  "source_commit": "7376abd761849de08a00c31794fd618afe9d551d",
+  "source_commit": "02f5b9df042f4469c71285006ee95c7aa1ead4db",
   "python_backend_included": false,
   "live_optimization_available": false,
   "files": {
@@ -499,7 +499,7 @@
     "evaluation/gallery/gallery.css": "14e1da51fb5bb00710ea08a0bf1c442f656f2f9d9be631d7e00db30f867a7cf4",
     "evaluation/gallery/gallery.js": "cb7f39ef6da0925443f768bc4bb7fa21a0ee7729beec1e5043f6ecb7b6f74ad2",
     "evaluation/gallery/index.html": "cecf318ea500bf58fdaa8f85261276481f07c590c0711f305fb94154e4ab149e",
-    "evaluation/index.html": "669ba6a7a867a4c2d0cc0c9c56a6f940cb134561b2e51a7518edad2158855699",
+    "evaluation/index.html": "a0a536ec556ce7e45de0888d66ba83250e04987c6515666e32a3b787fcc8760e",
     "evaluation/sequences/data/assembly-ci-ddp-execution.json": "86677842e90769ce2f28987e5896c3e7741e94c146e8da84bd35878bdc377900",
     "evaluation/sequences/data/assembly-ipopt-execution.json": "aedad52cb234870461feeefca2caf247396ab6418d44af8bf5d5a78f482bf0e4",
     "evaluation/sequences/data/box-ci-ddp-execution.json": "722aaa532098effd4c241d6a4b352a92a0605846bae8ec539193341e9e2d34f7",
@@ -552,7 +552,7 @@
     "evaluation/stills/research_full_panel-255.json": "1e784d4c2b26c7c585d3cfadf9671262e9def097dd0a6b5d899b63db3630f474",
     "evaluation/study.css": "ab84a8fed46f53c22b2cb7414ce2df5a685ba53f9c31815b43204c2cf2870ebc",
     "evaluation/study.js": "86d45af204329ace31641551559b10363f313cf501303f81d02ab135647ebb35",
-    "index.html": "7b7201114ff58a3834cd49e643166fdd010128518a1f213f49583ba2b99cb7f8",
+    "index.html": "231147ebf58557e26cf201724f047d71394c7e6f4f1de1d4e32bc20d136fdca8",
     "models/articulated_drawer/LICENSE.authored": "19988bdb56d65874276c47b24d5ac4d1498630955d39a4d53c02a692c8ceeb22",
     "models/articulated_drawer/model.json": "5eda747f761ae912f4d8bde74e8b7a9948c0550013a376214aa432f671990613",
     "models/articulated_drawer/robot.urdf": "0306a876d76e0f9fe94161f45286a491da753a2afdaf3c250a5cd5d7cc277531",

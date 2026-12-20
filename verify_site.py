@@ -15,8 +15,9 @@ assert not list(root.rglob('*.py'))
 assert not (root/'.git').exists()
 framework = 'https://github.com/overjs94/scale-aware-contact-transfer/'
 links = {
-    'index.html': ['tree/main', 'blob/main/docs/paper-viewer-terminology.md', 'blob/main/docs/models.md'],
-    'evaluation/index.html': ['blob/main/docs/evaluation-suite.md', 'blob/main/docs/solver-review.md'],
+    'index.html': ['tree/main', 'blob/main/docs/README.md', 'blob/main/docs/paper-viewer-terminology.md', 'blob/main/docs/models.md'],
+    'evaluation/index.html': ['blob/main/docs/evaluation-suite.md', 'blob/main/docs/solver-review.md',
+                              'blob/main/docs/reports/README.md', 'blob/main/docs/validation/README.md'],
     'evaluation/gallery/index.html': ['blob/main/docs/local-cycles.md', 'blob/main/docs/open-solver-plan.md'],
     'evaluation/sequences/index.html': ['blob/main/docs/sequence-cito.md', 'blob/main/src/contact_transfer/implicit_ddp.py'],
     'evaluation/sequences/sequence.js': ['blob/main/docs/validation/sequence-cito/'],

@@ -4,6 +4,10 @@
 [Framework source on main](https://github.com/overjs94/scale-aware-contact-transfer/tree/main) ·
 [Setup and development](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/README.md)
 
+[Coauthor guide and equations](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/docs/README.md) ·
+[Five PDF reports](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/docs/reports/README.md) ·
+[Validation records by task](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/docs/validation/README.md)
+
 Use the framework repository’s `main` branch for development and pull requests.
 This repository publishes its static viewer and recorded experiments.
 

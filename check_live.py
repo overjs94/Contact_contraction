@@ -27,6 +27,7 @@ def get(path):
 html,_=get('index.html')
 framework = b'https://github.com/overjs94/scale-aware-contact-transfer/'
 assert framework + b'tree/main' in html
+assert framework + b'blob/main/docs/README.md' in html
 assert framework + b'blob/main/docs/models.md' in html
 assert b'Contact Transfer' in html and b'./app.js' in html
 assert b'id="library-categories"' in html and b'id="scenario-status"' in html
@@ -163,7 +164,10 @@ pair=json.loads(get('data/research-source-margin-comparison.json')[0]);assert le
 print('Verified live current framework cohort, all 12 full-load runs, and retained failed inside-margin tracking')
 
 assert b'./evaluation/' in get('index.html')[0]
-assert b'study.js' in get('evaluation/index.html')[0]
+evaluation_html = get('evaluation/index.html')[0]
+assert b'study.js' in evaluation_html
+for document in (b'reports/README.md', b'validation/README.md'):
+    assert framework + b'blob/main/docs/' + document in evaluation_html
 published = json.loads(get('evaluation/evidence.json')[0])
 for frames in published['gallery'].values():
     for frame in frames:
