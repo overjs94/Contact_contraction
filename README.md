@@ -2,6 +2,24 @@
 
 **Viewer: https://overjs94.github.io/Contact_contraction/**
 
+## Full sequences with two interval solvers
+
+[Compare solver and controller replays](https://overjs94.github.io/Contact_contraction/evaluation/sequences/)
+or open the [RBY1 + RB5-850E handover](https://overjs94.github.io/Contact_contraction/evaluation/sequences/?task=mix&solver=ci-ddp&mode=material).
+The player pairs IPOPT with the research project's experimental CI-DDP
+solver on all intervals. It uses fixed-mode TO for prescribed contacts and
+restricted CITO for optional contacts. The [method and reference](https://github.com/overjs94/scale-aware-contact-transfer/blob/feat/conic-contact-validation/docs/direct-cito.md#ci-ddp-terminology-and-reference)
+describe how this implementation relates to the 2022 IROS paper.
+
+Eighteen MuJoCo recordings cover the three Panda tasks and two docked
+RBY1 handovers. Both solvers passed all three Panda executions. Both
+failed the strict measured load checks on the two baseline handovers.
+Results with changed controllers and tip friction are shown separately.
+The five labeled Cycles images each show one measured CI-DDP sample.
+The interactive player uses converted URDF visuals served from this site.
+See the [visual asset manifest](site/evaluation/sequences/mesh/manifest.json)
+for source hashes, revisions and license files. The site runs no remote solver.
+
 ## Four-stage study
 
 [Open the solver and contact-type study](https://overjs94.github.io/Contact_contraction/evaluation/four-stages/)

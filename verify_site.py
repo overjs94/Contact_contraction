@@ -281,3 +281,40 @@ for group in study['solvers'].values():
         if not result['matched']:
             assert result['wall_speedup'] is None
 print('Validated equal-depth box replay, motor-input ablation and solver comparisons')
+
+sequences = evaluation/'sequences'
+assert './evaluation/sequences/' in (root/'index.html').read_text()
+assert 'sequence.js' in (sequences/'index.html').read_text()
+trials = json.loads((sequences/'trials.json').read_text())
+assert set(trials) == {'panel','box','assembly','mix','rby'}
+for task, study in trials.items():
+    modes = {'execution','admittance','material'} if task in {'mix','rby'} else {'execution'}
+    runs = study['runs']
+    assert len(runs) == 2*len(modes)
+    assert {(r['solver'],r['mode']) for r in runs} == {(s,m) for s in ('ci-ddp','ipopt') for m in modes}
+    for r in runs:
+        path = sequences/'data'/(r['id']+'.json')
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == r['clip_sha256']
+        clip = json.loads(path.read_text())
+        assert clip['provenance']['plan_id'] == r['plan_id']
+        assert len(clip['q']) == len(clip['times']) > 1
+        assert len(clip['keyframes']) == 1+len(r['intervals'])
+        for spec in clip['instances']:
+            path = root/spec['manifest']
+            model = json.loads(path.read_text())
+            urdf = path.parent/model['urdf']
+            assert ET.parse(urdf).getroot().tag == 'robot'
+            if 'urdf_sha256' in model:
+                assert hashlib.sha256(urdf.read_bytes()).hexdigest() == model['urdf_sha256']
+        if r['id'] == study['poster']:
+            frame = sequences/'stills'/(r['id']+'-'+str(study['posterIndex']))
+            info = json.loads(frame.with_suffix('.json').read_text())
+            assert info['execution_sha256'] == clip['provenance']['execution_sha256']
+            assert info['recording_sha256'] == r['clip_sha256']
+            assert clip['times'][info['sample_index']] == study['at']
+            assert hashlib.sha256(frame.with_suffix('.jpg').read_bytes()).hexdigest() == info['sha256']
+    assert study['poster'] in {r['id'] for r in runs}
+for name, component in json.loads((sequences/'mesh/manifest.json').read_text()).items():
+    assert hashlib.sha256((sequences/'mesh'/(name+'.bin')).read_bytes()).hexdigest() == component['sha256']
+    assert all((root/'models'/p).is_file() for p in component['licenses'])
+print('Validated 18 solver and controller trials, five Cycles stills and local URDF visuals')

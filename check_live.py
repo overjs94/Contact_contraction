@@ -183,3 +183,22 @@ for frame in study['frames']:
     assert hashlib.sha256(raw).hexdigest()==metadata['recording_sha256']
     assert hashlib.sha256(get(path+'.jpg')[0]).hexdigest()==metadata['sha256']
 print('Published four-stage study and equal-depth box replay verified')
+
+prefix = 'evaluation/sequences/'
+assert b'./evaluation/sequences/' in html
+assert b'sequence.js' in get(prefix)[0]
+assert b'#tasks' in get(prefix+'sequence.css')[0]
+assert len(get(prefix+'sequence.js')[0]) > 100000
+trials = json.loads(get(prefix+'trials.json')[0])
+assert sum(len(case['runs']) for case in trials.values()) == 18
+for case in trials.values():
+    run = next(row for row in case['runs'] if row['id'] == case['poster'])
+    clip = get(prefix+'data/'+run['id']+'.json')[0]
+    assert hashlib.sha256(clip).hexdigest() == run['clip_sha256']
+    path = prefix+'stills/'+run['id']+'-'+str(case['posterIndex'])
+    info = json.loads(get(path+'.json')[0])
+    assert info['recording_sha256'] == run['clip_sha256']
+    assert hashlib.sha256(get(path+'.jpg')[0]).hexdigest() == info['sha256']
+for name, component in json.loads(get(prefix+'mesh/manifest.json')[0]).items():
+    assert hashlib.sha256(get(prefix+'mesh/'+name+'.bin')[0]).hexdigest() == component['sha256']
+print('Published sequence player, representative traces, images and four visual buffers verified')
