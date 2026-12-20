@@ -1,12 +1,17 @@
 # Functional Contact Transfer — public simulations
 
-**Viewer: https://overjs94.github.io/Contact_contraction/**
+[Open the viewer](https://overjs94.github.io/Contact_contraction/) ·
+[Framework source on main](https://github.com/overjs94/scale-aware-contact-transfer/tree/main) ·
+[Setup and development](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/README.md)
+
+Use the framework repository’s `main` branch for development and pull requests.
+This repository publishes its static viewer and recorded experiments.
 
 ## Blender Cycles gallery
 
 [Browse all 148 recordings](https://overjs94.github.io/Contact_contraction/evaluation/gallery/) or [download the low-rate RBY1 and RB5-850E movie](https://overjs94.github.io/Contact_contraction/cycles/mix-demo/replay.mp4). Every recorded trial has a path-traced still with its own source digest, camera and sample time. Interactive playback uses WebGL with lighting and maps baked from the same studio. The 2 fps video is an offline render of 17 measured poses.
 
-The [headless rendering guide](https://github.com/overjs94/scale-aware-contact-transfer/blob/feat/conic-contact-validation/docs/local-cycles.md) covers simulation traces and synchronized experiment logs. GitHub Pages serves static files only.
+The [headless rendering guide](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/docs/local-cycles.md) covers simulation traces and synchronized experiment logs. GitHub Pages serves static files only.
 
 ## Full sequences with two interval solvers
 
@@ -14,7 +19,7 @@ The [headless rendering guide](https://github.com/overjs94/scale-aware-contact-t
 or open the [RBY1 + RB5-850E handover](https://overjs94.github.io/Contact_contraction/evaluation/sequences/?task=mix&solver=ci-ddp&mode=material).
 The player pairs IPOPT with the research project's experimental CI-DDP
 solver on all intervals. It uses fixed-mode TO for prescribed contacts and
-restricted CITO for optional contacts. The [method and reference](https://github.com/overjs94/scale-aware-contact-transfer/blob/feat/conic-contact-validation/docs/direct-cito.md#ci-ddp-terminology-and-reference)
+restricted CITO for optional contacts. The [method and reference](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/docs/direct-cito.md#ci-ddp-terminology-and-reference)
 describe how this implementation relates to the 2022 IROS paper.
 
 Eighteen MuJoCo recordings cover the three Panda tasks and two docked
@@ -49,8 +54,8 @@ The [evidence file](site/evaluation/evidence.json) includes paired solver timing
 the unsuccessful three-point source conditions, a pad-contact removal test and
 panel replays with one optimized interval replaced per trial. FDDP initializes
 path timing. The full trajectory solve still uses IPOPT in this study.
-See the [research branch](https://github.com/overjs94/scale-aware-contact-transfer/tree/feat/conic-contact-validation)
-and [reproduction guide](https://github.com/overjs94/scale-aware-contact-transfer/blob/feat/conic-contact-validation/docs/evaluation-suite.md).
+See the [framework on main](https://github.com/overjs94/scale-aware-contact-transfer/tree/main)
+and [reproduction guide](https://github.com/overjs94/scale-aware-contact-transfer/blob/main/docs/evaluation-suite.md).
 The exact code revision is recorded in [the publication manifest](site/recording-provenance.json).
 
 The current framework study is separate from historical demonstrations. The
@@ -129,8 +134,7 @@ source contacts are extensions. CRISP, learned inference, hardware, mobile
 whole-body control and continuous collision completeness are not validated
 by the current three-task cohort. Legacy records retain their original scope.
 
-Source and detailed evidence for coauthors:
-https://github.com/overjs94/scale-aware-contact-transfer/tree/feat/conic-contact-validation
+[Source and evidence for coauthors](https://github.com/overjs94/scale-aware-contact-transfer/tree/main/docs/validation)
 
 Current numeric summary: [research-study-summary.json](site/data/research-study-summary.json).
 The anonymous review export is a separate identifier-scrubbed artifact and is
@@ -162,7 +166,7 @@ The library is organized by experimental purpose:
 Each scene displays its purpose and validation scope. Selecting a task updates
 its experiment editor; individual embodiment previews hide that editor.
 Direct `?model=...` links open the corresponding category. The default opens the first completed full-task assembly recording. Static Pages replays records; it does not run
-the private Python optimizer or simulator.
+the Python optimizer or simulator.
 
 ## Three complete multi-arm tasks
 
@@ -280,7 +284,7 @@ claim is made. Every variant has one trial; no statistical success rate is claim
 [Code structure diagram](https://overjs94.github.io/Contact_contraction/reports/full-scenario-flow.svg)
 and [compact validation summary](https://overjs94.github.io/Contact_contraction/reports/full-scenario-results.json).
 Legacy records below remain separately labelled. New full-task recorded replay
-needs no Python server; fresh optimization/execution uses the private Python CLI.
+needs no Python server; fresh optimization/execution uses the framework’s Python CLI.
 
 ## Robotiq 2F-85: native gripper and three-arm lift
 
@@ -351,7 +355,7 @@ a learned-data experiment, full CITO search or a hardware result.
 The form exposes source-refinement on/off for a connected local Python
 backend. This free GitHub Pages site replays measured records; it does not run
 Python, IPOPT or MuJoCo on the hosting server. RB5-850E position-servo simulation
-has been verified separately in the private implementation; it is not the
+has been verified separately in the framework; it is not the
 robot executing this public panel recording. G1 preview does not provide a
 balanced mobile manipulation controller. RBY1 mobile cooperation is the implemented
 extension described above.
@@ -360,8 +364,8 @@ extension described above.
 **Open the viewer: https://overjs94.github.io/Contact_contraction/**
 
 This repository publishes the static research viewer and recorded simulation
-examples. The optimization and physics backend source remains in a private
-repository. The site contains no credentials or Python execution service.
+examples. The [framework repository](https://github.com/overjs94/scale-aware-contact-transfer/tree/main)
+contains the optimization and simulation backend. The site contains no credentials or Python execution service.
 
 ## Historical scope
 
@@ -392,7 +396,7 @@ The viewer supports playback, keyframe navigation, visual/collision meshes,
 measured tool states, torque utilization and JSON downloads. Inputs can be
 inspected and edited; new CasADi/IPOPT or MuJoCo computations require the separate
 Python backend and are disabled on this static site. The stored reports describe
-the actual recorded runs, not the edited inputs. The private Python backend
+the actual recorded runs, not the edited inputs. The local Python backend
 implements this new scenario, duration retiming, async jobs, progress and
 cancellation; it is not a service hosted by GitHub Pages.
 
@@ -412,8 +416,8 @@ The workflow validates checksums and recording/URDF references, uploads only
 Pages enablement; if GitHub refuses it, select **Settings → Pages → Source →
 GitHub Actions** and rerun the workflow. Repository visibility is public.
 
-`site/recording-provenance.json` records the private source revision and hashes
-of the exported static files. It does not contain private optimizer source.
+`site/recording-provenance.json` records the exact source commit on `main`
+and hashes of the exported static files.
 
 After publishing, `check_live.py` verifies the deployed HTML/JS/CSS, project-path
 recordings, Panda URDFs and public upstream DAE/STL access with browser CORS.

@@ -13,7 +13,18 @@ for name,expected in meta['files'].items():
     assert hashlib.sha256(path.read_bytes()).hexdigest()==expected,name
 assert not list(root.rglob('*.py'))
 assert not (root/'.git').exists()
-assert 'scale-aware-contact-transfer' not in (root/'index.html').read_text()
+framework = 'https://github.com/overjs94/scale-aware-contact-transfer/'
+links = {
+    'index.html': ['tree/main', 'blob/main/docs/paper-viewer-terminology.md', 'blob/main/docs/models.md'],
+    'evaluation/index.html': ['blob/main/docs/evaluation-suite.md', 'blob/main/docs/solver-review.md'],
+    'evaluation/gallery/index.html': ['blob/main/docs/local-cycles.md', 'blob/main/docs/open-solver-plan.md'],
+    'evaluation/sequences/index.html': ['blob/main/docs/sequence-cito.md', 'blob/main/src/contact_transfer/implicit_ddp.py'],
+    'evaluation/sequences/sequence.js': ['blob/main/docs/validation/sequence-cito/'],
+}
+for name, targets in links.items():
+    text = (root/name).read_text()
+    for target in targets:
+        assert framework + target in text, (name, target)
 for marker in ['id="library-categories"','id="scenario-category"','id="scenario-status"']:
     assert marker in (root/'index.html').read_text(),marker
 index=json.loads((root/'data/index.json').read_text())

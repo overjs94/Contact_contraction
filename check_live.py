@@ -25,6 +25,9 @@ def get(path):
 
 
 html,_=get('index.html')
+framework = b'https://github.com/overjs94/scale-aware-contact-transfer/'
+assert framework + b'tree/main' in html
+assert framework + b'blob/main/docs/models.md' in html
 assert b'Contact Transfer' in html and b'./app.js' in html
 assert b'id="library-categories"' in html and b'id="scenario-status"' in html
 app,_=get('app.js');assert len(app)>100000
@@ -189,7 +192,9 @@ assert b'./evaluation/sequences/' in html
 assert b'sequence.js' in get(prefix)[0]
 assert b'10.1109/IROS47612.2022.9981476' in get(prefix+'kim2022.bib')[0]
 assert b'#tasks' in get(prefix+'sequence.css')[0]
-assert len(get(prefix+'sequence.js')[0]) > 100000
+sequence_js = get(prefix+'sequence.js')[0]
+assert len(sequence_js) > 100000
+assert framework + b'blob/main/docs/validation/sequence-cito/' in sequence_js
 trials = json.loads(get(prefix+'trials.json')[0])
 assert sum(len(case['runs']) for case in trials.values()) == 18
 for case in trials.values():
@@ -204,7 +209,9 @@ for name, component in json.loads(get(prefix+'mesh/manifest.json')[0]).items():
     assert hashlib.sha256(get(prefix+'mesh/'+name+'.bin')[0]).hexdigest() == component['sha256']
 print('Published sequence player, representative traces, images and four visual buffers verified')
 
-assert b'gallery.js' in get('evaluation/gallery/index.html')[0]
+gallery_html = get('evaluation/gallery/index.html')[0]
+assert b'gallery.js' in gallery_html
+assert framework + b'blob/main/docs/local-cycles.md' in gallery_html
 assert b'cycles/index.json' in get('evaluation/gallery/gallery.js')[0]
 gallery = json.loads(get('cycles/index.json')[0])
 assert len(gallery) == len(index['models']) + sum(len(case['runs']) for case in trials.values())
