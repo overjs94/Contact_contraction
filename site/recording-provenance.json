@@ -1,6 +1,6 @@
 {
   "content": "static viewer and recorded simulation examples only",
-  "source_commit": "9527aaed9eddb4ca86cd83bef5ba2a8c14e6176b",
+  "source_commit": "ec200dafcb6453f56195b7a54f50df1cd860d644",
   "python_backend_included": false,
   "live_optimization_available": false,
   "files": {
@@ -193,7 +193,8 @@
     "evaluation/sequences/data/rby-ipopt-admittance.json": "b86cd5a2bd34aecb551f6f3757c95def3fcf7ef9db342c19f7215931e37eb769",
     "evaluation/sequences/data/rby-ipopt-execution.json": "eefe1af41a4a5725bfc9ebf9cef737db5ad2565203fbcc578a5e22e7b175fd13",
     "evaluation/sequences/data/rby-ipopt-material.json": "5dc979ead9dcd98b8641680c8542a66909c2e46a9f690c1611349706393f4616",
-    "evaluation/sequences/index.html": "c74fca2cbd2d27d3f8a64e0904ddb5198bdbc74ec493f8de27b48fce445feddb",
+    "evaluation/sequences/index.html": "ab2ef9e6a377d1f447a52d3f902c44ce1361fbb04b80db815c3bc984b3639411",
+    "evaluation/sequences/kim2022.bib": "d048bbb264095eeba9d7532cce3f1d89cf98c6385b7319680b28a22b47af09c9",
     "evaluation/sequences/mesh/manifest.json": "3fa0ac5c1a2b42cc1f6d602010b95564af29991081ae858022d4c3fdadc9d5e8",
     "evaluation/sequences/mesh/robotiq_2f85.bin": "f90690c48b2c116564d6faa336cab0b7a44457eb47f1d2dd750c9a22d5627f7c",
     "evaluation/sequences/mesh/visual-panda.bin": "2efd8f1a4ae8a966aa491e3db8c0500ea84405e4319f469d1978805041289716",

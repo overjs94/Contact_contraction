@@ -285,6 +285,8 @@ print('Validated equal-depth box replay, motor-input ablation and solver compari
 sequences = evaluation/'sequences'
 assert './evaluation/sequences/' in (root/'index.html').read_text()
 assert 'sequence.js' in (sequences/'index.html').read_text()
+for path in ('index.html','kim2022.bib'):
+    assert '10.1109/IROS47612.2022.9981476' in (sequences/path).read_text()
 trials = json.loads((sequences/'trials.json').read_text())
 assert set(trials) == {'panel','box','assembly','mix','rby'}
 for task, study in trials.items():

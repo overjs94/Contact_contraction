@@ -187,6 +187,7 @@ print('Published four-stage study and equal-depth box replay verified')
 prefix = 'evaluation/sequences/'
 assert b'./evaluation/sequences/' in html
 assert b'sequence.js' in get(prefix)[0]
+assert b'10.1109/IROS47612.2022.9981476' in get(prefix+'kim2022.bib')[0]
 assert b'#tasks' in get(prefix+'sequence.css')[0]
 assert len(get(prefix+'sequence.js')[0]) > 100000
 trials = json.loads(get(prefix+'trials.json')[0])
